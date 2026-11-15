@@ -73,6 +73,21 @@ input {
   color: #2d4bf0;
 }
 
+.install-action {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.install-guidance {
+  max-width: 260px;
+  margin: 0;
+  color: #5a6884;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr;
@@ -658,6 +673,14 @@ h3 {
   .site-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .install-action {
+    justify-items: start;
+  }
+
+  .install-guidance {
+    text-align: left;
   }
 
   .site-nav {

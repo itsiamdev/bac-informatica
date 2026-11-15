@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import InstallAppButton from "../components/InstallAppButton";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -16,6 +17,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
           <a href="#mate-info">Mate-Info</a>
           <a href="#stiinte-ale-naturii">Științe ale naturii</a>
         </nav>
+        <InstallAppButton />
       </header>
       {children}
       <footer className="site-footer">

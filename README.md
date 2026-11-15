@@ -27,3 +27,7 @@ npm run dev
 ```
 
 Deschide adresa locală afișată în terminal (de obicei http://localhost:5173). Pentru a opri serverul, apasă `Ctrl+C`.
+
+## Instalarea pe Android
+
+Website-ul poate fi instalat ca aplicație web (PWA), nu ca fișier APK. Publică website-ul prin HTTPS, deschide-l în Chrome pe Android și apasă **Instalează pe Android**. După prima încărcare, aplicația poate fi folosită și fără conexiune la internet.
