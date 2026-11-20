@@ -440,6 +440,41 @@ h3 {
   padding-bottom: 26px;
 }
 
+.official-curriculum {
+  margin: 8px 0 28px;
+}
+
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.curriculum-card {
+  padding: 20px;
+  border: 1px solid rgba(146, 157, 181, 0.25);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 25px rgba(32, 48, 79, 0.06);
+}
+
+.curriculum-card h3 {
+  margin: 0 0 12px;
+  color: #1c2a45;
+  font-size: 1.05rem;
+}
+
+.curriculum-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #586884;
+  line-height: 1.65;
+}
+
+.curriculum-card li + li {
+  margin-top: 6px;
+}
+
 .topic-card {
   padding: 18px 18px 14px;
 }

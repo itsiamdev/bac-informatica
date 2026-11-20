@@ -28,11 +28,17 @@ export interface ResourceItem {
   type: "Teorie" | "Exercițiu" | "Simulare" | "Resursă";
 }
 
+export interface CurriculumSection {
+  title: string;
+  items: string[];
+}
+
 export interface Profile {
   name: string;
   description: string;
   href: string;
   highlights: string[];
+  curriculum?: CurriculumSection[];
   topics: Topic[];
   quiz: QuizQuestion[];
   studyPlan: StudyPlanItem[];
@@ -45,7 +51,65 @@ export const profiles: Profile[] = [
     description:
       "Algoritmi, structuri de date, probleme practice și simulări pentru pregătirea examenului la profilul matematică-informatică.",
     href: "#mate-info",
-    highlights: ["Algoritmi", "Pseudocod", "C++", "Grafuri", "Exerciții"],
+    highlights: ["Algoritmi", "Pseudocod", "C++", "Recursivitate", "Backtracking", "Grafuri"],
+    curriculum: [
+      {
+        title: "II. Competențe de evaluat",
+        items: [
+          "Construirea algoritmilor și reprezentarea lor prin pseudocod sau C/C++.",
+          "Analizarea rezolvării prin urmărirea evoluției variabilelor.",
+          "Abstractizarea și construirea unor algoritmi echivalenți.",
+          "Utilizarea tipurilor de date, operatorilor, subprogramelor și regulilor sintactice.",
+          "Definirea și apelarea subprogramelor proprii, inclusiv transmiterea parametrilor.",
+          "Organizarea datelor cu structuri adecvate și a etapelor de prelucrare în module.",
+          "Generarea sistematică a soluțiilor și alegerea algoritmului optim.",
+        ],
+      },
+      {
+        title: "1. Algoritmi",
+        items: ["Noțiunea de algoritm și caracteristici.", "Date, variabile, expresii și operații.", "Structuri liniare, alternative și repetitive.", "Descrierea algoritmilor în pseudocod."],
+      },
+      {
+        title: "2. Elementele de bază ale limbajului",
+        items: ["Vocabular, constante, identificatori și tipuri de date.", "Operatori aritmetici, logici și relaționali.", "Variabile, expresii și atribuiri.", "Citire, scriere, comentarii și structuri de control."],
+      },
+      {
+        title: "3. Subprograme predefinite",
+        items: ["Mecanisme de transfer prin intermediul parametrilor.", "Proceduri și funcții predefinite."],
+      },
+      {
+        title: "4. Tipuri structurate de date",
+        items: ["Tipul tablou.", "Șiruri de caractere și operațiile specifice.", "Tipul înregistrare."],
+      },
+      {
+        title: "5. Fișiere text",
+        items: ["Fișiere text și tipuri de acces.", "Proceduri și funcții predefinite pentru fișiere text."],
+      },
+      {
+        title: "6. Algoritmi elementari",
+        items: ["Cifre, divizibilitate, numere prime și Euclid.", "Fibonacci și sume cu termen general.", "Minim, maxim, sortări, interclasare și căutări.", "Analiza complexității după timp și memorie."],
+      },
+      {
+        title: "7. Subprograme definite de utilizator",
+        items: ["Proceduri și funcții.", "Parametri formali și efectivi.", "Transmitere prin valoare și prin referință.", "Variabile globale, locale și proiectare modulară."],
+      },
+      {
+        title: "8. Recursivitate",
+        items: ["Prezentare generală.", "Proceduri și funcții recursive."],
+      },
+      {
+        title: "9. Metoda backtracking",
+        items: ["Prezentare generală.", "Probleme de generare și oportunitatea utilizării backtracking."],
+      },
+      {
+        title: "10. Generarea elementelor combinatoriale",
+        items: ["Permutări, aranjamente și combinări.", "Produs cartezian și submulțimi."],
+      },
+      {
+        title: "11. Grafuri",
+        items: ["Grafuri neorientate: terminologie, proprietăți și reprezentări.", "Grafuri orientate: terminologie, proprietăți și reprezentări.", "Arbori: terminologie și reprezentări în memorie."],
+      },
+    ],
     topics: [
       {
         id: "algoritmi-pseudocod",
@@ -84,6 +148,24 @@ export const profiles: Profile[] = [
         tips: ["Rezolvă partea mică înainte de ansamblu.", "Păstrează funcțiile simple și logice."],
       },
       {
+        id: "tipuri-structurate-fisiere",
+        title: "Tipuri structurate și fișiere text",
+        description: "Lucrează cu tablouri, șiruri de caractere, înregistrări și fișiere text.",
+        difficulty: "Mediu",
+        concept: "Tipurile structurate și fișierele permit organizarea datelor pentru operații complexe.",
+        cppExample: "struct Elev {\n    string nume;\n    int nota;\n};\nifstream f(\"date.txt\");",
+        tips: ["Verifică limitele tablourilor.", "Închide fișierele după prelucrare."],
+      },
+      {
+        id: "algoritmi-elementari",
+        title: "Algoritmi elementari",
+        description: "Stăpânește cifrele, divizibilitatea, Fibonacci, sortarea, interclasarea și căutarea.",
+        difficulty: "Mediu",
+        concept: "Algoritmii elementari sunt blocurile de bază folosite în problemele mai complexe.",
+        cppExample: "while (n > 0) {\n    int cifra = n % 10;\n    n /= 10;\n}",
+        tips: ["Verifică cazurile 0, 1 și valori-limită.", "Analizează atât timpul, cât și memoria."],
+      },
+      {
         id: "recursivitate",
         title: "Recursivitate",
         description: "Află cum funcțiile se autoapelează și cum să gândești corect în termeni de caz de bază și recurență.",
@@ -91,6 +173,24 @@ export const profiles: Profile[] = [
         concept: "Recursivitatea împarte o problemă în aceeași problemă mai mică, până când ajunge la un caz trivial.",
         cppExample: "int fact(int n) {\n    if (n == 0) return 1;\n    return n * fact(n - 1);\n}",
         tips: ["Definirea cazului de bază este esențială.", "Verifică dacă apelurile recursive se apropie de soluția finală."],
+      },
+      {
+        id: "backtracking",
+        title: "Backtracking",
+        description: "Generează sistematic soluții și revino la o alegere anterioară atunci când constrângerile nu sunt respectate.",
+        difficulty: "Avansat",
+        concept: "Backtracking construiește soluții pas cu pas și renunță la ramurile care nu pot conduce la o soluție validă.",
+        cppExample: "void back(int k) {\n    if (k == n) {\n        // prelucrează soluția\n        return;\n    }\n}",
+        tips: ["Verifică condițiile de validare.", "Distinge cazurile de bază de ramurile imposibile."],
+      },
+      {
+        id: "combinatorica",
+        title: "Elemente combinatoriale",
+        description: "Generează permutări, aranjamente, combinări, produse carteziene și submulțimi.",
+        difficulty: "Avansat",
+        concept: "Elementele combinatoriale sunt construcții generate sistematic după reguli de ordonare și alegere.",
+        cppExample: "for (int i = 1; i <= n; ++i)\n    for (int j = 1; j <= n; ++j)\n        cout << i << \" \" << j << '\\n';",
+        tips: ["Distinge ordinea de selecție.", "Verifică dacă elementele se pot repeta."],
       },
       {
         id: "grafuri-arbori",

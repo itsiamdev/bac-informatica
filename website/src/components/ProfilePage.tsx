@@ -109,6 +109,29 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
         </div>
       </section>
 
+      {profile.curriculum ? (
+        <section className="official-curriculum" aria-label="Programa oficială">
+          <div className="section-header compact-title">
+            <div>
+              <p className="eyebrow">BAC 2027</p>
+              <h2>Programa oficială Mate-Info</h2>
+            </div>
+          </div>
+          <div className="curriculum-grid">
+            {profile.curriculum.map((section) => (
+              <article className="curriculum-card" key={section.title}>
+                <h3>{section.title}</h3>
+                <ul>
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="section-header split-header">
         <div>
           <p className="eyebrow">Plan de studiu</p>
