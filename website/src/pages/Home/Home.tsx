@@ -1,4 +1,4 @@
-import { profiles } from "../../data/profiles";
+import { examDifferences, profiles } from "../../data/profiles";
 import MainLayout from "../../layouts/MainLayout";
 
 export default function Home() {
@@ -57,6 +57,36 @@ export default function Home() {
           <h2>Progres personal</h2>
           <p>Urmărește capitolele studiate și lucrează în ritmul tău.</p>
         </article>
+      </section>
+
+      <section className="exam-differences" aria-labelledby="exam-differences-title">
+        <div className="section-header compact-title">
+          <div>
+            <p className="eyebrow">Modelele 2026</p>
+            <h2 id="exam-differences-title">Diferențele dintre varianta MI și varianta SN</h2>
+          </div>
+        </div>
+        <p className="exam-differences-note">
+          Cele două variante au același punctaj pe subiecte. Conținutul itemilor diferă în modelele 2026.
+        </p>
+        <div className="exam-comparison" role="table" aria-label="Comparația itemilor MI și SN">
+          <div className="exam-comparison-row exam-comparison-header" role="row">
+            <div role="columnheader">Item</div>
+            <div role="columnheader">Matematică-informatică</div>
+            <div role="columnheader">Științe ale naturii</div>
+          </div>
+          {examDifferences.map((difference) => (
+            <div className="exam-comparison-row" role="row" key={difference.item}>
+              <div role="rowheader">{difference.item}</div>
+              <div role="cell" data-label="Matematică-informatică">
+                {difference.mateInfo}
+              </div>
+              <div role="cell" data-label="Științe ale naturii">
+                {difference.stiinteNaturii}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="section-header">

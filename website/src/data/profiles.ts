@@ -28,6 +28,12 @@ export interface ResourceItem {
   type: "Teorie" | "Exercițiu" | "Simulare" | "Resursă";
 }
 
+export interface ExamDifference {
+  item: string;
+  mateInfo: string;
+  stiinteNaturii: string;
+}
+
 export interface CurriculumSection {
   title: string;
   items: string[];
@@ -44,6 +50,44 @@ export interface Profile {
   studyPlan: StudyPlanItem[];
   resources: ResourceItem[];
 }
+
+export const examDifferences: ExamDifference[] = [
+  {
+    item: "Subiectul I",
+    mateInfo: "Recursivitate, backtracking, înregistrări, grafuri",
+    stiinteNaturii: "Căutare binară, funcții predefinite, structuri repetitive",
+  },
+  {
+    item: "II.1",
+    mateInfo: "Algoritm în pseudocod",
+    stiinteNaturii: "Același algoritm, aceleași cerințe",
+  },
+  {
+    item: "II.2",
+    mateInfo: "Alegerea rădăcinii într-un arbore",
+    stiinteNaturii: "Interclasarea a două tablouri",
+  },
+  {
+    item: "II.3",
+    mateInfo: "Secvență cu șiruri de caractere",
+    stiinteNaturii: "Secvență cu structuri de decizie",
+  },
+  {
+    item: "III.1",
+    mateInfo: "Subprogram cu parametru de intrare-ieșire",
+    stiinteNaturii: "Algoritm în pseudocod pentru aceeași prelucrare a cifrelor",
+  },
+  {
+    item: "III.2",
+    mateInfo: "Program cu tablou bidimensional",
+    stiinteNaturii: "Program cu tablou unidimensional",
+  },
+  {
+    item: "III.3",
+    mateInfo: "Algoritm eficient, rezultat scris în fișier",
+    stiinteNaturii: "Algoritm eficient, rezultat scris în fișier",
+  },
+];
 
 export const profiles: Profile[] = [
   {
