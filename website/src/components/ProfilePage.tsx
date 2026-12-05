@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import type { Profile } from "../data/profiles";
 import MainLayout from "../layouts/MainLayout";
 
@@ -34,9 +35,23 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
   const [topicProgress, setTopicProgress] = useState<Record<string, boolean>>({});
   const [selectedQuestion, setSelectedQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [lessonProgress, setLessonProgress] = useState<Record<string, boolean>>({});
+  const [selectedChapterId, setSelectedChapterId] = useState("");
+  const [selectedLessonId, setSelectedLessonId] = useState("");
+  const [visibleSolutions, setVisibleSolutions] = useState<Record<string, boolean>>({});
+  const [exerciseAnswers, setExerciseAnswers] = useState<Record<string, string>>({});
 
   useEffect(() => {
     setTopicProgress(readStoredProgress(profile.name));
+    setSelectedChapterId(profile.chapters?.[0]?.id ?? "");
+    setSelectedLessonId(profile.chapters?.[0]?.lessons[0]?.id ?? "");
+    try {
+      const raw = window.localStorage.getItem(`${STORAGE_KEY}-lessons`);
+      const parsed = raw ? JSON.parse(raw) as Record<string, Record<string, boolean>> : {};
+      setLessonProgress(parsed[profile.name] ?? {});
+    } catch {
+      setLessonProgress({});
+    }
   }, [profile.name]);
 
   useEffect(() => {
@@ -50,6 +65,18 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
   }, [profile.name, topicProgress]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const key = `${STORAGE_KEY}-lessons`;
+    const rawValue = window.localStorage.getItem(key);
+    const parsed = rawValue ? (JSON.parse(rawValue) as Record<string, Record<string, boolean>>) : {};
+    parsed[profile.name] = lessonProgress;
+    window.localStorage.setItem(key, JSON.stringify(parsed));
+  }, [lessonProgress, profile.name]);
+
   const filteredTopics = useMemo(() => {
     return profile.topics.filter((topic) => {
       const matchesQuery = topic.title.toLowerCase().includes(query.toLowerCase()) ||
@@ -62,6 +89,14 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
   const completionRate = Math.round(
     (Object.values(topicProgress).filter(Boolean).length / Math.max(profile.topics.length, 1)) * 100,
   );
+
+  const allLessons = profile.chapters?.flatMap((chapter) => chapter.lessons) ?? [];
+  const lessonCompletionRate = allLessons.length
+    ? Math.round((allLessons.filter((item) => lessonProgress[item.id]).length / allLessons.length) * 100)
+    : 0;
+  const selectedChapter = profile.chapters?.find((chapter) => chapter.id === selectedChapterId);
+  const selectedLesson = selectedChapter?.lessons.find((lesson) => lesson.id === selectedLessonId)
+    ?? selectedChapter?.lessons[0];
 
   const currentQuestion = profile.quiz[selectedQuestion];
   const currentAnswer = answers[currentQuestion?.id ?? ""];
@@ -100,11 +135,15 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
 
         <div className="profile-summary-card" aria-label="Progres profil">
           <p className="panel-label">Progres</p>
-          <div className="progress-ring" aria-label={`Progres ${completionRate}%`}>
-            <span>{completionRate}%</span>
+          <div
+            className="progress-ring"
+            aria-label={`Progres ${lessonCompletionRate}%`}
+            style={{ "--progress": lessonCompletionRate } as CSSProperties}
+          >
+            <span>{lessonCompletionRate}%</span>
           </div>
           <p>
-            {Object.values(topicProgress).filter(Boolean).length} / {profile.topics.length} capitole studiate
+            {allLessons.filter((item) => lessonProgress[item.id]).length} / {allLessons.length} lecții finalizate
           </p>
         </div>
       </section>
@@ -129,6 +168,145 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
               </article>
             ))}
           </div>
+        </section>
+      ) : null}
+
+      {profile.chapters ? (
+        <section className="learning-layout" aria-label="Lecții și capitole">
+          <aside className="chapter-sidebar">
+            <p className="eyebrow">Programa BAC 2027</p>
+            <h2>Capitole</h2>
+            {profile.chapters.map((chapter) => {
+              const completedLessons = chapter.lessons.filter((item) => lessonProgress[item.id]).length;
+              return (
+                <button
+                  type="button"
+                  key={chapter.id}
+                  className={selectedChapterId === chapter.id ? "chapter-button active" : "chapter-button"}
+                  onClick={() => {
+                    setSelectedChapterId(chapter.id);
+                    setSelectedLessonId(chapter.lessons[0]?.id ?? "");
+                  }}
+                >
+                  <span>
+                    <strong>{chapter.title}</strong>
+                    <small>{completedLessons}/{chapter.lessons.length} lecții</small>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              );
+            })}
+          </aside>
+
+          {selectedChapter && selectedLesson ? (
+            <article className="lesson-view">
+              <div className="lesson-header">
+                <div>
+                  <p className="eyebrow">{selectedChapter.title}</p>
+                  <h2>{selectedLesson.title}</h2>
+                </div>
+                <button
+                  type="button"
+                  className={lessonProgress[selectedLesson.id] ? "study-toggle done" : "study-toggle"}
+                  onClick={() => setLessonProgress((previous) => ({
+                    ...previous,
+                    [selectedLesson.id]: !previous[selectedLesson.id],
+                  }))}
+                >
+                  {lessonProgress[selectedLesson.id] ? "Lecție finalizată" : "Marchează ca finalizată"}
+                </button>
+              </div>
+
+              <div className="lesson-section">
+                <h3>Obiective</h3>
+                <ul>{selectedLesson.objectives.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div className="lesson-section">
+                <h3>Explicație teoretică</h3>
+                {selectedLesson.theory.map((item) => <p key={item}>{item}</p>)}
+              </div>
+              <div className="lesson-section">
+                <h3>Concepte importante</h3>
+                <ul>{selectedLesson.definitions.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+
+              <div className="lesson-code">
+                <div className="code-heading">
+                  <span>C++17</span>
+                  <button type="button" onClick={() => navigator.clipboard?.writeText(selectedLesson.code)}>Copiază</button>
+                </div>
+                <pre><code>{selectedLesson.code}</code></pre>
+              </div>
+              <div className="lesson-section">
+                <h3>Explicația codului</h3>
+                <ol>{selectedLesson.codeExplanation.map((item) => <li key={item}>{item}</li>)}</ol>
+              </div>
+              <div className="lesson-grid">
+                <article>
+                  <h3>Simulare</h3>
+                  <p>{selectedLesson.simulation}</p>
+                </article>
+                <article>
+                  <h3>Complexitate</h3>
+                  <p>{selectedLesson.complexity}</p>
+                </article>
+              </div>
+              <div className="lesson-section">
+                <h3>Greșeli frecvente la Bacalaureat</h3>
+                <ul>{selectedLesson.mistakes.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div className="lesson-section">
+                <h3>Exercițiu rezolvat</h3>
+                <p>{selectedLesson.solvedExercise}</p>
+              </div>
+              <div className="lesson-section">
+                <h3>Exerciții pentru utilizator</h3>
+                <ul>{selectedLesson.practice.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+
+              {selectedLesson.quiz.map((question) => (
+                <div className="lesson-quiz" key={question.id}>
+                  <h3>Test de verificare</h3>
+                  <p>{question.question}</p>
+                  <div className="quiz-options">
+                    {question.options.map((option) => (
+                      <button
+                        type="button"
+                        key={option}
+                        className={exerciseAnswers[question.id] === option ? "quiz-option selected" : "quiz-option"}
+                        onClick={() => setExerciseAnswers((previous) => ({ ...previous, [question.id]: option }))}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                  {exerciseAnswers[question.id] ? (
+                    <p className={exerciseAnswers[question.id] === question.correctAnswer ? "quiz-feedback success" : "quiz-feedback error"}>
+                      {exerciseAnswers[question.id] === question.correctAnswer ? "Corect!" : "Greșit."} {question.explanation}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+
+              <div className="lesson-summary">
+                <h3>Rezumat</h3>
+                <ul>{selectedLesson.summary.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+
+              <div className="lesson-list">
+                {selectedChapter.lessons.map((lessonItem) => (
+                  <button
+                    type="button"
+                    key={lessonItem.id}
+                    className={selectedLessonId === lessonItem.id ? "lesson-button active" : "lesson-button"}
+                    onClick={() => setSelectedLessonId(lessonItem.id)}
+                  >
+                    {lessonProgress[lessonItem.id] ? "✓ " : ""}{lessonItem.title}
+                  </button>
+                ))}
+              </div>
+            </article>
+          ) : null}
         </section>
       ) : null}
 
@@ -230,6 +408,73 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
           </ul>
         </article>
       </section>
+
+      {profile.exercises ? (
+        <section className="practice-section" aria-labelledby="practice-title">
+          <div className="section-header compact-title">
+            <div>
+              <p className="eyebrow">Exersează</p>
+              <h2 id="practice-title">Exerciții pe capitole și tipuri de cerințe</h2>
+            </div>
+          </div>
+          <div className="exercise-grid">
+            {profile.exercises.map((exercise) => (
+              <article className="exercise-card" key={exercise.id}>
+                <div className="topic-top-row">
+                  <span className="topic-number">{exercise.type}</span>
+                  <span className="pill">{exercise.difficulty}</span>
+                </div>
+                <h3>{exercise.title}</h3>
+                <div className="exercise-spec">
+                  <p><strong>Enunț:</strong> {exercise.statement}</p>
+                  <p><strong>Date de intrare:</strong> {exercise.input}</p>
+                  <p><strong>Date de ieșire:</strong> {exercise.output}</p>
+                  <p><strong>Restricții:</strong> {exercise.restrictions}</p>
+                  <pre>{exercise.example}</pre>
+                </div>
+                {exercise.options ? (
+                  <div className="quiz-options">
+                    {exercise.options.map((option) => (
+                      <button
+                        type="button"
+                        key={option}
+                        className={exerciseAnswers[exercise.id] === option ? "quiz-option selected" : "quiz-option"}
+                        onClick={() => setExerciseAnswers((previous) => ({ ...previous, [exercise.id]: option }))}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                {exerciseAnswers[exercise.id] ? (
+                  exercise.answer ? (
+                    <p className={exerciseAnswers[exercise.id] === exercise.answer ? "quiz-feedback success" : "quiz-feedback error"}>
+                      {exerciseAnswers[exercise.id] === exercise.answer ? "Corect!" : "Răspuns incorect."}
+                    </p>
+                  ) : null
+                ) : null}
+                <button
+                  type="button"
+                  className="secondary-button small"
+                  onClick={() => setVisibleSolutions((previous) => ({
+                    ...previous,
+                    [exercise.id]: !previous[exercise.id],
+                  }))}
+                >
+                  {visibleSolutions[exercise.id] ? "Ascunde soluția" : "Arată soluția"}
+                </button>
+                {visibleSolutions[exercise.id] ? (
+                  <div className="exercise-solution">
+                    <h4>Soluție explicată</h4>
+                    <pre className="code-block"><code>{exercise.solution}</code></pre>
+                    <p><strong>Complexitate:</strong> {exercise.complexity}</p>
+                  </div>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="quiz-panel" aria-label="Quiz rapid">
         <div className="section-header compact-title">

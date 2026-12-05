@@ -1,3 +1,5 @@
+import { mateInfoChapters, stiinteChapters, practiceExercises } from "./learningCatalog";
+
 export interface Topic {
   id: string;
   title: string;
@@ -39,12 +41,55 @@ export interface CurriculumSection {
   items: string[];
 }
 
+export interface Lesson {
+  id: string;
+  title: string;
+  objectives: string[];
+  theory: string[];
+  definitions: string[];
+  code: string;
+  codeExplanation: string[];
+  simulation: string;
+  complexity: string;
+  mistakes: string[];
+  solvedExercise: string;
+  practice: string[];
+  quiz: QuizQuestion[];
+  summary: string[];
+}
+
+export interface Chapter {
+  id: string;
+  title: string;
+  description: string;
+  lessons: Lesson[];
+}
+
+export interface Exercise {
+  id: string;
+  title: string;
+  chapterId: string;
+  difficulty: "Începător" | "Mediu" | "Avansat";
+  type: "Bacalaureat" | "Pseudocod" | "Urmărirea variabilelor" | "Completare" | "Identificare erori" | "Scriere algoritm" | "Grilă";
+  statement: string;
+  input: string;
+  output: string;
+  restrictions: string;
+  example: string;
+  solution: string;
+  complexity: string;
+  answer?: string;
+  options?: string[];
+}
+
 export interface Profile {
   name: string;
   description: string;
   href: string;
   highlights: string[];
   curriculum?: CurriculumSection[];
+  chapters?: Chapter[];
+  exercises?: Exercise[];
   topics: Topic[];
   quiz: QuizQuestion[];
   studyPlan: StudyPlanItem[];
@@ -96,17 +141,26 @@ export const profiles: Profile[] = [
       "Algoritmi, structuri de date, probleme practice și simulări pentru pregătirea examenului la profilul matematică-informatică.",
     href: "#mate-info",
     highlights: ["Algoritmi", "Pseudocod", "C++", "Recursivitate", "Backtracking", "Grafuri"],
+    chapters: mateInfoChapters,
+    exercises: practiceExercises,
     curriculum: [
       {
         title: "II. Competențe de evaluat",
         items: [
-          "Construirea algoritmilor și reprezentarea lor prin pseudocod sau C/C++.",
-          "Analizarea rezolvării prin urmărirea evoluției variabilelor.",
-          "Abstractizarea și construirea unor algoritmi echivalenți.",
-          "Utilizarea tipurilor de date, operatorilor, subprogramelor și regulilor sintactice.",
-          "Definirea și apelarea subprogramelor proprii, inclusiv transmiterea parametrilor.",
-          "Organizarea datelor cu structuri adecvate și a etapelor de prelucrare în module.",
-          "Generarea sistematică a soluțiilor și alegerea algoritmului optim.",
+          "Construirea algoritmilor corespunzători unor prelucrări elementare și reprezentarea lor prin pseudocod și C/C++.",
+          "Analiza rezolvării unei probleme prin urmărirea evoluției valorilor variabilelor.",
+          "Abstractizarea rezolvării prin construirea unor algoritmi echivalenți.",
+          "Identificarea și utilizarea tipurilor de date predefinite specifice limbajului.",
+          "Definirea și utilizarea unor tipuri de date proprii.",
+          "Identificarea și utilizarea operatorilor predefiniți elementari.",
+          "Identificarea și utilizarea subprogramelor predefinite elementare.",
+          "Identificarea și utilizarea regulilor sintactice specifice limbajului.",
+          "Definirea și apelul subprogramelor proprii, inclusiv mecanismele parametrilor.",
+          "Identificarea proprietăților structurilor de date și utilizarea modelelor de memorare.",
+          "Organizarea datelor folosind structuri de date adecvate.",
+          "Organizarea etapelor de prelucrare folosind structuri de control și module.",
+          "Folosirea unor metode sistematice de rezolvare pentru probleme de generare.",
+          "Analiza unor algoritmi echivalenți pentru alegerea algoritmului optim.",
         ],
       },
       {
@@ -301,61 +355,53 @@ export const profiles: Profile[] = [
       "Noțiuni fundamentale, exerciții practice și instrumente de recapitulare pentru profilul Științe ale naturii.",
     href: "#stiinte-ale-naturii",
     highlights: ["Programare", "Divizibilitate", "Fișiere", "Exerciții", "Rezolvare"],
+    chapters: stiinteChapters,
+    exercises: practiceExercises,
+    curriculum: [
+      {
+        title: "II. Competențe de evaluat",
+        items: [
+          "Construirea algoritmilor corespunzători unor prelucrări elementare și reprezentarea lor prin pseudocod și C/C++.",
+          "Analiza rezolvării unei probleme prin urmărirea evoluției valorilor variabilelor.",
+          "Abstractizarea rezolvării prin construirea unor algoritmi echivalenți.",
+          "Identificarea și utilizarea tipurilor de date predefinite.",
+          "Definirea și utilizarea unor tipuri de date proprii.",
+          "Identificarea și utilizarea operatorilor predefiniți.",
+          "Identificarea și utilizarea subprogramelor predefinite.",
+          "Identificarea și utilizarea regulilor sintactice ale limbajului.",
+          "Identificarea proprietăților structurilor de date și utilizarea modelelor de memorare.",
+          "Organizarea datelor folosind structuri adecvate.",
+          "Organizarea etapelor de prelucrare folosind structuri de control.",
+          "Analiza algoritmilor echivalenți pentru alegerea variantei optime.",
+        ],
+      },
+      {
+        title: "1. Elementele de bază C/C++",
+        items: ["Vocabular, constante, identificatori și tipuri.", "Operatori aritmetici, logici și relaționali.", "Variabile, expresii, atribuiri, citire și afișare.", "Instrucțiuni compuse și structuri alternative și repetitive."],
+      },
+      {
+        title: "2. Subprograme predefinite",
+        items: ["Subprograme și mecanisme de transmitere prin parametri.", "Proceduri și funcții predefinite."],
+      },
+      {
+        title: "3. Tablouri unidimensionale",
+        items: ["Declarare, indexare și parcurgere.", "Prelucrări cu tablouri unidimensionale."],
+      },
+      {
+        title: "4. Fișiere text",
+        items: ["Fișiere text și tipuri de acces.", "Proceduri și funcții predefinite pentru fișiere text."],
+      },
+      {
+        title: "5. Algoritmi elementari",
+        items: ["Cifre, divizibilitate, numere prime și Euclid.", "Fibonacci și sume.", "Minim și maxim.", "Sortări, interclasare și căutări.", "Analiza timpului de executare și a memoriei."],
+      },
+    ],
     topics: [
-      {
-        id: "programa-oficiala",
-        title: "Programa oficială",
-        description: "Recapitulare după competențe și obiectivele din curriculum.",
-        difficulty: "Începător",
-        concept: "Programa stabilește capitolele care trebuie stăpânite pentru a rezolva cerințele examinărilor.",
-        cppExample: "int x = 10;\ncout << x;",
-        tips: ["Fii atent la fiecare capitol.", "Revizuie elementele de bază înainte de simulări."],
-      },
-      {
-        id: "algoritmi-elementari",
-        title: "Algoritmi elementari",
-        description: "Operații de bază: sumă, produs, divizibilitate, verificare a condițiilor.",
-        difficulty: "Începător",
-        concept: "Algoritmii elementari sunt soluții simple, clare și eficiente pentru probleme fundamentale.",
-        cppExample: "int a = 9, b = 3;\nif (a % b == 0) cout << \"Divizibil\";",
-        tips: ["Testarea pe date mici este foarte utilă.", "Verifică explicit cazurile limită."],
-      },
-      {
-        id: "fisiere-text",
-        title: "Fișiere text",
-        description: "Citește și scrie date din fișiere pentru problemelor practice.",
-        difficulty: "Mediu",
-        concept: "Fișierele text permit salvarea și prelucrarea datelor de mai multe ori într-un flux logic.",
-        cppExample: "ofstream g(\"date.txt\");\ng << \"Bacalaureat\";",
-        tips: ["Nu uita să închizi fișierul.", "Verifică dacă fișierul s-a deschis corect."],
-      },
-      {
-        id: "tipuri-structurate",
-        title: "Tipuri structurate de date",
-        description: "Înregistrează mai multe informații într-o singură structură logicală.",
-        difficulty: "Mediu",
-        concept: "O structură permite gruparea datelor care au sens împreună, cum ar fi un elev sau un produs.",
-        cppExample: "struct Elev {\n    string nume;\n    int nota;\n};",
-        tips: ["Structura se folosește pentru date legate între ele.", "Alege nume descriptive."],
-      },
-      {
-        id: "subprograme-stiinte",
-        title: "Subprograme",
-        description: "Reutilizează logică repetitivă în funcții și proceduri bine definite.",
-        difficulty: "Mediu",
-        concept: "Subprogramele fac codul mai ușor de citit și de testat, și reduc redundanța.",
-        cppExample: "int maxim(int a, int b) {\n    return a > b ? a : b;\n}",
-        tips: ["Păstrează funcțiile simple.", "Verifică efectul fiecărui parametru."],
-      },
-      {
-        id: "simulari-bac",
-        title: "Simulări BAC",
-        description: "Exersează subiectele de tip examen pentru a construi ritmul și încrederea necesare.",
-        difficulty: "Avansat",
-        concept: "Simulările ajută la exersarea timpului, clarității și organizării soluțiilor în condiții reale.",
-        cppExample: "for (int i = 0; i < 10; ++i) {\n    cout << i << \" \";\n}",
-        tips: ["Împarte timpul pe subiecte.", "Nu rata verificarea finală a codului."],
-      },
+      { id: "sn-cpp", title: "Elementele de bază C/C++", description: "Tipuri, operatori, expresii, citire, afișare și structuri de control.", difficulty: "Începător", concept: "Structura de bază a unui program C++.", cppExample: "int n;\ncin >> n;\ncout << n;", tips: ["Verifică tipurile.", "Folosește directivele corect."] },
+      { id: "sn-subprograme-predefinite", title: "Subprograme predefinite", description: "Proceduri și funcții predefinite și mecanismele parametrilor.", difficulty: "Mediu", concept: "Subprogramele predefinite sunt apelate din biblioteca limbajului.", cppExample: "#include <cmath>\nint r = abs(-5);", tips: ["Include biblioteca potrivită.", "Verifică tipurile parametrilor."] },
+      { id: "sn-tablouri", title: "Tablouri unidimensionale", description: "Declarare, citire, parcurgere și prelucrări de bază.", difficulty: "Mediu", concept: "Tabloul unidimensional memorează valori de același tip.", cppExample: "int v[100], n;\ncin >> n;\nfor (int i = 0; i < n; ++i) cin >> v[i];", tips: ["Indexarea începe de la 0.", "Verifică limitele tabloului."] },
+      { id: "sn-fisiere", title: "Fișiere text", description: "Acces secvențial și operații predefinite.", difficulty: "Mediu", concept: "Fișierele text permit citirea și scrierea datelor.", cppExample: "ifstream f(\"date.in\");\nofstream g(\"date.out\");", tips: ["Închide fișierele.", "Verifică deschiderea corectă."] },
+      { id: "sn-algoritmi-elementari", title: "Algoritmi elementari", description: "Cifre, Euclid, Fibonacci, sortări, interclasare, căutare și complexitate.", difficulty: "Avansat", concept: "Algoritmii elementari sunt blocurile de bază ale soluțiilor BAC.", cppExample: "while (n) { n /= 10; }", tips: ["Testează n = 0.", "Analizează timpul și memoria."] },
     ],
     quiz: [
       {
@@ -372,15 +418,15 @@ export const profiles: Profile[] = [
       },
       {
         id: "quiz-s2",
-        question: "Care este rolul unei structuri?",
+        question: "Ce permite un tablou unidimensional?",
         options: [
-          "De a separa codul în file",
-          "De a grupa datele care sunt legate între ele",
-          "De a crea fișiere", 
-          "De a elimina erorile de sintaxă",
+          "Să stocheze valori indexate de același tip",
+          "Să grupeze câmpuri de tipuri diferite",
+          "Să creeze fișiere automat",
+          "Să elimine erorile de sintaxă",
         ],
-        correctAnswer: "De a grupa datele care sunt legate între ele",
-        explanation: "Structurile permit organizarea mai clară a informațiilor dintr-un program.",
+        correctAnswer: "Să stocheze valori indexate de același tip",
+        explanation: "Tabloul unidimensional organizează mai multe valori de același tip.",
       },
     ],
     studyPlan: [
