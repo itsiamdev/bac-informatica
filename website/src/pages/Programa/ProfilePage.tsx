@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import type { Profile } from "../data/profiles";
-import MainLayout from "../layouts/MainLayout";
+import type { Profile } from "../../data/lectii/profiles";
+import MainLayout from "../../components/layout/MainLayout";
 
 interface ProfilePageProps {
   profile: Profile;

@@ -1,7 +1,8 @@
+
 import { useEffect, useState } from "react";
-import ProfilePage from "./components/ProfilePage";
-import { profiles } from "./data/profiles";
-import Home from "./pages/Home/Home";
+import ProfilePage from "./pages/Programa/ProfilePage";
+import { profiles } from "./data/lectii/profiles";
+import Home from "./pages/Home";
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);

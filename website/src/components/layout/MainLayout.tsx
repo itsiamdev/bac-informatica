@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import InstallAppButton from "../components/InstallAppButton";
+import InstallAppButton from "../ui/InstallAppButton";
 
 interface MainLayoutProps {
   children: ReactNode;
