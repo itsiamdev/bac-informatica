@@ -128,3 +128,6 @@ După prima vizită, resursele PWA disponibile pot permite utilizarea parțială
 ## Licență
 
 Proiectul este distribuit sub [licența MIT](./LICENSE).
+
+
+---add
