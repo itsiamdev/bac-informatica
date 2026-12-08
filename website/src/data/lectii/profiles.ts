@@ -139,7 +139,7 @@ export const profiles: Profile[] = [
     name: "Mate-Info",
     description:
       "Algoritmi, structuri de date, probleme practice și simulări pentru pregătirea examenului la profilul matematică-informatică.",
-    href: "#mate-info",
+    href: "/mate-info",
     highlights: ["Algoritmi", "Pseudocod", "C++", "Recursivitate", "Backtracking", "Grafuri"],
     chapters: mateInfoChapters,
     exercises: practiceExercises,
@@ -353,7 +353,7 @@ export const profiles: Profile[] = [
     name: "Științe ale naturii",
     description:
       "Noțiuni fundamentale, exerciții practice și instrumente de recapitulare pentru profilul Științe ale naturii.",
-    href: "#stiinte-ale-naturii",
+    href: "/stiinte-ale-naturii",
     highlights: ["Programare", "Divizibilitate", "Fișiere", "Exerciții", "Rezolvare"],
     chapters: stiinteChapters,
     exercises: practiceExercises,

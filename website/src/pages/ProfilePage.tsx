@@ -1,12 +1,12 @@
-import type { Profile } from "../../data/lectii/profiles";
-import MainLayout from "../../components/MainLayout";
+import type { Profile } from "../data/lectii/profiles";
+import MainLayout from "../components/MainLayout";
 
 interface ProfilePageProps {
   profile: Profile;
 }
 
 export default function ProfilePage({ profile }: ProfilePageProps) {
-  const profileClass = profile.href === "#mate-info"
+  const profileClass = profile.href === "/mate-info"
     ? "profile-page profile-mate-info"
     : "profile-page profile-natural-sciences";
 
@@ -18,7 +18,7 @@ export default function ProfilePage({ profile }: ProfilePageProps) {
             <p className="eyebrow">Profil de studiu</p>
             <h1>{profile.name}</h1>
             <div className="hero-actions compact-actions">
-              <a className="primary-button" href="#">
+              <a className="primary-button" href="/profiles">
                 ← Înapoi la profiluri
               </a>
             </div>

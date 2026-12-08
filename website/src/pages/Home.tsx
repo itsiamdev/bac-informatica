@@ -13,10 +13,10 @@ export default function Home() {
             pregătirea eficientă a examenului.
           </p>
           <div className="hero-actions">
-            <a className="primary-button" href="#mate-info">
+            <a className="primary-button" href="/mate-info">
               Explorează Mate-Info
             </a>
-            <a className="secondary-button" href="#stiinte-ale-naturii">
+            <a className="secondary-button" href="/stiinte-ale-naturii">
               Explorează Științe ale naturii
             </a>
           </div>
