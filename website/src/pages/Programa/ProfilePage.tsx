@@ -1,5 +1,5 @@
 import type { Profile } from "../../data/lectii/profiles";
-import MainLayout from "../../components/layout/MainLayout";
+import MainLayout from "../../components/MainLayout";
 
 interface ProfilePageProps {
   profile: Profile;

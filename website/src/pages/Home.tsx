@@ -1,5 +1,5 @@
 import { examDifferences, profiles } from "../data/lectii/profiles";
-import MainLayout from "../components/layout/MainLayout";
+import MainLayout from "../components/MainLayout";
 
 export default function Home() {
   const totalTopics = profiles.reduce((sum, profile) => sum + profile.topics.length, 0);
