@@ -4,7 +4,9 @@ import ProfilePage from "./pages/ProfilePage";
 import { profiles } from "./data/lectii/profiles";
 import Home from "./pages/Home";
 import LegalPage from "./pages/LegalPage";
+import NotFound from "./pages/NotFound";
 import Profiles from "./pages/Profiles";
+import Developer from "./pages/Developer";
 
 const getCurrentPath = () => window.location.pathname.replace(/\/+$/, "") || "/";
 
@@ -28,7 +30,15 @@ export default function App() {
   if (path === "/terms") {
     return <LegalPage document="terms" />;
   }
-  
+
+  if( path === "/developer") {
+    return <Developer />;
+  }
+
+  if (path === "/") {
+    return <Home />;
+  }
+
   const profile = profiles.find((item) => item.href === path);
-  return profile ? <ProfilePage profile={profile} /> : <Home />;
+  return profile ? <ProfilePage profile={profile} /> : <NotFound />;
 }

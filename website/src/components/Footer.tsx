@@ -52,11 +52,11 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Despre proiect
+                Proiect
               </a>
             </li>
-            <li><a href="/profiles">Alege un profil</a></li>
             <li><a href="/privacy">Politica de confidențialitate</a></li>
+            <li><a href="/developer">Dezvoltator</a></li>
             <li><a href="/terms">Termeni și condiții</a></li>
           </ul>
         </section>
