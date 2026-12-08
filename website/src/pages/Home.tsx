@@ -2,10 +2,6 @@ import { examDifferences, profiles } from "../data/lectii/profiles";
 import MainLayout from "../components/MainLayout";
 
 export default function Home() {
-  const totalTopics = profiles.reduce((sum, profile) => sum + profile.topics.length, 0);
-  const totalQuizQuestions = profiles.reduce((sum, profile) => sum + profile.quiz.length, 0);
-  const totalResources = profiles.reduce((sum, profile) => sum + profile.resources.length, 0);
-
   return (
     <MainLayout>
       <section className="hero hero-home">
@@ -23,23 +19,6 @@ export default function Home() {
             <a className="secondary-button" href="#stiinte-ale-naturii">
               Explorează Științe ale naturii
             </a>
-          </div>
-        </div>
-        <div className="hero-panel" aria-label="Statistici platformă">
-          <p className="panel-label">Platformă</p>
-          <div className="metric-stack">
-            <div className="metric-item">
-              <strong>{totalTopics}</strong>
-              <span>Capitole</span>
-            </div>
-            <div className="metric-item">
-              <strong>{totalQuizQuestions}</strong>
-              <span>Întrebări de test</span>
-            </div>
-            <div className="metric-item">
-              <strong>{totalResources}</strong>
-              <span>Resurse rapide</span>
-            </div>
           </div>
         </div>
       </section>
