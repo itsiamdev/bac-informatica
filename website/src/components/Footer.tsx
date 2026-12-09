@@ -19,16 +19,6 @@ export default function Footer() {
               <img src="/favicon.svg" alt="" />
               <span>BAC Informatică</span>
             </a>
-            <a
-              className="footer-github-link"
-              href="https://github.com/itsiamdev/bac-informatica-stiintele-naturii"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Deschide BAC Informatică pe GitHub"
-              title="GitHub"
-            >
-              <GithubIcon />
-            </a>
           </div>
           <p>
             Resurse pentru o pregătire clară și organizată la Bacalaureatul de informatică.
