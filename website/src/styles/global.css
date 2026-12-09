@@ -442,10 +442,95 @@ h3 {
   font-weight: 700;
 }
 
-.developer-github-link {
-  gap: 8px;
-  margin-top: 18px;
+.developer-social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
 }
+
+.developer-social-title {
+  margin: 18px 0 0;
+  color: #586884;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.developer-social-links a {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(146, 157, 181, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2d4bf0;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(16, 32, 58, 0.07);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.developer-social-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(16, 32, 58, 0.12);
+}
+
+.developer-social-links svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.developer-social-links a:first-child svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  color: #d62976;
+}
+
+.developer-social-links .developer-social-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.developer-social-links a:nth-child(2) {
+  color: #24292f;
+}
+
+.developer-social-links a:nth-child(3) {
+  color: #0a66c2;
+}
+
+.developer-social-links a:nth-child(4) svg {
+  fill: #ef4444;
+  stroke: none;
+}
+
+.developer-social-links a:nth-child(5) {
+  color: #f48024;
+}
+
+.developer-social-links .developer-social-cutout {
+  fill: white;
+}
+
+.developer-hero {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.developer-hero .hero-copy {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.developer-description p {
+  margin: 12px 0 0;
+}
+
 
 .profile-card {
   display: flex;
