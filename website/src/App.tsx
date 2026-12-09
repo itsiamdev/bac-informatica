@@ -7,6 +7,7 @@ import LegalPage from "./pages/LegalPage";
 import NotFound from "./pages/NotFound";
 import Profiles from "./pages/Profiles";
 import Developer from "./pages/Developer";
+import ProjectPage from "./pages/ProjectPage";
 
 const getCurrentPath = () => window.location.pathname.replace(/\/+$/, "") || "/";
 
@@ -33,6 +34,10 @@ export default function App() {
 
   if( path === "/developer") {
     return <Developer />;
+  }
+
+  if (path === "/project") {
+    return <ProjectPage />;
   }
 
   if (path === "/") {

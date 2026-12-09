@@ -364,6 +364,52 @@ h3 {
   margin: 0 auto 28px;
 }
 
+.legal-hero {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 0 38px;
+  text-align: center;
+}
+
+.legal-hero-copy {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.legal-hero h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.legal-hero .intro {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #586884;
+  line-height: 1.7;
+}
+
+.legal-updated {
+  margin: 14px 0 0;
+  color: #7a879f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legal-list {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: #586884;
+  line-height: 1.7;
+}
+
+.legal-list li + li {
+  margin-top: 6px;
+}
+
 .legal-content .info-card h2 {
   margin-bottom: 10px;
   font-size: 1.15rem;
@@ -525,6 +571,143 @@ h3 {
 .developer-hero .hero-copy {
   max-width: 860px;
   margin: 0 auto;
+}
+
+.project-hero {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 0 48px;
+  text-align: center;
+}
+
+.project-hero h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(2.7rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.project-hero-intro {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #586884;
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.project-hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.project-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+  gap: 18px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.project-story-copy,
+.project-mission-card,
+.project-feature-card,
+.project-stack-grid article,
+.project-status {
+  border: 1px solid rgba(146, 157, 181, 0.28);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 38px rgba(16, 32, 58, 0.06);
+}
+
+.project-story-copy,
+.project-mission-card,
+.project-feature-card,
+.project-status {
+  padding: 24px;
+}
+
+.project-story-copy h2 {
+  margin: 8px 0 12px;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.project-story-copy p,
+.project-mission-card p,
+.project-feature-card p,
+.project-status p {
+  color: #586884;
+  line-height: 1.7;
+}
+
+.project-mission-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #edf2ff, rgba(255, 255, 255, 0.92));
+}
+
+.project-mission-card p:last-child {
+  color: #243353;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.project-section {
+  max-width: 860px;
+  margin: 18px auto 0;
+}
+
+.project-feature-grid,
+.project-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.project-feature-card {
+  min-height: 180px;
+}
+
+.project-feature-number {
+  color: #2d4bf0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.project-feature-card h3,
+.project-stack-grid h3 {
+  margin: 10px 0 8px;
+  color: #1c2a45;
+}
+
+.project-feature-card p {
+  margin: 0;
+}
+
+.project-stack-grid article {
+  padding: 18px;
+}
+
+.project-status {
+  max-width: 860px;
+  margin: 18px auto 0;
+  text-align: center;
+}
+
+.project-status h2 {
+  margin: 8px 0 10px;
+  font-size: 1.65rem;
+}
+
+.project-status p {
+  max-width: 650px;
+  margin: 10px auto 18px;
 }
 
 .developer-description p {
@@ -1225,7 +1408,10 @@ h3 {
   .hero,
   .profile-hero,
   .info-grid,
-  .lesson-grid {
+  .lesson-grid,
+  .project-story,
+  .project-feature-grid,
+  .project-stack-grid {
     grid-template-columns: 1fr;
   }
 

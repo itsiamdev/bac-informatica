@@ -37,13 +37,7 @@ export default function Footer() {
           <h2 id="footer-about-title">Despre</h2>
           <ul>
             <li>
-              <a
-                href="https://github.com/itsiamdev/bac-informatica-stiintele-naturii"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Proiect
-              </a>
+              <a href="/project">Proiect</a>
             </li>
             <li><a href="/privacy">Politica de confidențialitate</a></li>
             <li><a href="/developer">Dezvoltator</a></li>
