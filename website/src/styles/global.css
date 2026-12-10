@@ -736,6 +736,14 @@ h3 {
   line-height: 1.7;
 }
 
+.contribute-open-source {
+  max-width: 680px;
+  margin: 16px auto 0;
+  color: #40557b;
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
 .contribute-hero-actions {
   display: flex;
   justify-content: center;

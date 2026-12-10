@@ -72,6 +72,10 @@ export default function Contribute() {
           BAC Informatică crește prin idei, corecții și contribuții verificabile.
           Poți ajuta chiar dacă ai timp pentru o singură eroare sau pentru un capitol întreg.
         </p>
+        <p className="contribute-open-source">
+          Proiectul este <strong>open source</strong>. Codul, conținutul și evoluția
+          platformei sunt publice pe GitHub, iar contribuțiile sunt binevenite.
+        </p>
         <div className="contribute-hero-actions">
           <a
             className="primary-button"
