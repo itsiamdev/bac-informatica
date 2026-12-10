@@ -39,7 +39,6 @@ export default function Footer() {
             <li>
               <a href="/project">Proiect</a>
             </li>
-            <li><a href="/contribuie">Contribuie</a></li>
             <li><a href="/privacy">Politica de confidențialitate</a></li>
             <li><a href="/developer">Dezvoltator</a></li>
             <li><a href="/terms">Termeni și condiții</a></li>
@@ -49,6 +48,7 @@ export default function Footer() {
         <section className="footer-section" aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title">Contact</h2>
           <ul>
+            <li><a href="/contribuie">Contribuie</a></li>
             <li>
               <a
                 href="https://github.com/itsiamdev/bac-informatica-stiintele-naturii/issues"
