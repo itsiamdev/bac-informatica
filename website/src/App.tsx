@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import Profiles from "./pages/Profiles";
 import Developer from "./pages/Developer";
 import ProjectPage from "./pages/ProjectPage";
+import Contribute from "./pages/Contribute";
 
 const getCurrentPath = () => window.location.pathname.replace(/\/+$/, "") || "/";
 
@@ -38,6 +39,10 @@ export default function App() {
 
   if (path === "/project") {
     return <ProjectPage />;
+  }
+
+  if (path === "/contribuie") {
+    return <Contribute />;
   }
 
   if (path === "/") {

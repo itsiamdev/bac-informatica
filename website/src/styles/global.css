@@ -714,6 +714,231 @@ h3 {
   margin: 12px 0 0;
 }
 
+.contribute-hero {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 80px 0 48px;
+  text-align: center;
+}
+
+.contribute-hero h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(2.7rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.contribute-hero-intro {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #586884;
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.contribute-hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.contribute-section,
+.contribute-guidelines,
+.contribute-resources,
+.contribute-status {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contribute-section {
+  margin-top: 18px;
+}
+
+.contribute-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contribute-card,
+.contribute-guidelines,
+.contribute-resources article,
+.contribute-status {
+  border: 1px solid rgba(146, 157, 181, 0.28);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 38px rgba(16, 32, 58, 0.06);
+}
+
+.contribute-card {
+  min-height: 180px;
+  padding: 24px;
+}
+
+.contribute-card-number {
+  color: #2d4bf0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.contribute-card h3 {
+  margin: 10px 0 8px;
+  color: #1c2a45;
+}
+
+.contribute-card p,
+.contribute-step p,
+.contribute-guidelines-copy p,
+.contribute-resources article p,
+.contribute-status p {
+  color: #586884;
+  line-height: 1.7;
+}
+
+.contribute-card p,
+.contribute-step p {
+  margin: 0;
+}
+
+.contribute-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contribute-step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid rgba(146, 157, 181, 0.24);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.contribute-step-number {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf2ff;
+  color: #2d4bf0;
+  font-weight: 800;
+}
+
+.contribute-step h3 {
+  margin: 2px 0 6px;
+  color: #1c2a45;
+  font-size: 1.05rem;
+}
+
+.contribute-guidelines {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
+  gap: 28px;
+  margin-top: 18px;
+  padding: 24px;
+}
+
+.contribute-guidelines-copy h2 {
+  margin: 8px 0 10px;
+  font-size: 1.65rem;
+}
+
+.contribute-guidelines-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.contribute-rule-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contribute-rule-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  color: #586884;
+  line-height: 1.55;
+}
+
+.contribute-rule-list li span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e3f8ed;
+  color: #14845a;
+  font-weight: 800;
+}
+
+.contribute-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.contribute-resources article {
+  padding: 24px;
+}
+
+.contribute-resources h2 {
+  margin: 8px 0 12px;
+  font-size: 1.35rem;
+}
+
+.contribute-resources pre {
+  overflow-x: auto;
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #172033;
+  color: #eef3ff;
+  line-height: 1.7;
+}
+
+.contribute-resources code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+.text-link {
+  display: inline-flex;
+  margin-top: 8px;
+  color: #2d4bf0;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.contribute-status {
+  margin-top: 18px;
+  margin-bottom: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.contribute-status h2 {
+  margin: 8px 0 10px;
+  font-size: 1.65rem;
+}
+
+.contribute-status p {
+  max-width: 650px;
+  margin: 10px auto 18px;
+}
+
 
 .profile-card {
   display: flex;
@@ -1411,7 +1636,11 @@ h3 {
   .lesson-grid,
   .project-story,
   .project-feature-grid,
-  .project-stack-grid {
+  .project-stack-grid,
+  .contribute-type-grid,
+  .contribute-flow,
+  .contribute-guidelines,
+  .contribute-resources {
     grid-template-columns: 1fr;
   }
 
@@ -1486,6 +1715,25 @@ h3 {
 
   .hero {
     padding-top: 48px;
+  }
+
+  .contribute-hero {
+    padding: 48px 0 36px;
+  }
+
+  .contribute-hero h1 {
+    font-size: clamp(2.25rem, 12vw, 3.4rem);
+  }
+
+  .contribute-hero-actions {
+    display: grid;
+  }
+
+  .contribute-guidelines,
+  .contribute-card,
+  .contribute-resources article,
+  .contribute-status {
+    padding: 20px;
   }
 
   .search-controls input {

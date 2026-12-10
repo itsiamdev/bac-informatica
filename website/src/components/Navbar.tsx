@@ -11,6 +11,7 @@ export default function Navbar() {
         <a href="/profiles">Profiluri</a>
         <a href="/mate-info">Mate-Info</a>
         <a href="/stiinte-ale-naturii">Științe ale naturii</a>
+        <a href="/contribuie">Contribuie</a>
       </nav>
       <InstallAppButton />
     </header>
