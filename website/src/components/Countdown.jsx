@@ -43,10 +43,10 @@ export default function BACCountdown() {
   }
 
   const items = [
-    { label: "Days", value: timeLeft.days },
-    { label: "Hours", value: timeLeft.hours },
-    { label: "Minutes", value: timeLeft.minutes },
-    { label: "Seconds", value: timeLeft.seconds },
+    { label: "Zile", value: timeLeft.days },
+    { label: "Ore", value: timeLeft.hours },
+    { label: "Minute", value: timeLeft.minutes },
+    { label: "Secunde", value: timeLeft.seconds },
   ];
 
   return (
@@ -55,10 +55,10 @@ export default function BACCountdown() {
       aria-label="Countdown până la Bacalaureatul 2027"
     >
       <h2 className="m-0 text-lg font-bold tracking-[-0.03em] text-[#1c2a45]">
-        Time until BAC 2027
+        Timp rămas până la Bacalaureat 2027
       </h2>
       <p className="mb-4 mt-1 text-sm leading-relaxed text-[#5a6884]">
-        Your journey starts now. Stay focused!
+        Pregătirea ta începe acum. Rămâi concentrat!
       </p>
 
       <div
