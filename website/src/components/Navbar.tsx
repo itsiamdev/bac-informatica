@@ -8,6 +8,7 @@ export default function Navbar() {
       </a>
       <nav className="site-nav" aria-label="Navigare principală">
         <a href="/">Acasă</a>
+        <a href="/cuprins">Cuprins</a>
         <a href="/profiles">Profiluri</a>
         <a href="/mate-info">Mate-Info</a>
         <a href="/stiinte-ale-naturii">Științe ale naturii</a>

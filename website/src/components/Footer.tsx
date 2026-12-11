@@ -36,6 +36,7 @@ export default function Footer() {
         <section className="footer-section" aria-labelledby="footer-about-title">
           <h2 id="footer-about-title">Despre</h2>
           <ul>
+            <li><a href="/cuprins">Cuprins</a></li>
             <li>
               <a href="/project">Proiect</a>
             </li>

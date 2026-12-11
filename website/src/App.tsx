@@ -9,6 +9,7 @@ import Profiles from "./pages/Profiles";
 import Developer from "./pages/Developer";
 import ProjectPage from "./pages/ProjectPage";
 import Contribute from "./pages/Contribute";
+import Cuprins from "./pages/Cuprins";
 
 const getCurrentPath = () => window.location.pathname.replace(/\/+$/, "") || "/";
 
@@ -43,6 +44,10 @@ export default function App() {
 
   if (path === "/contribuie") {
     return <Contribute />;
+  }
+
+  if (path === "/cuprins") {
+    return <Cuprins />;
   }
 
   if (path === "/") {

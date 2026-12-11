@@ -947,6 +947,40 @@ h3 {
   margin: 10px auto 18px;
 }
 
+.cuprins-hero {
+  padding-bottom: 32px;
+}
+
+.cuprins-profiles {
+  display: grid;
+  gap: 38px;
+}
+
+.cuprins-profile-header {
+  align-items: center;
+  margin-top: 0;
+}
+
+.cuprins-profile-header h2 {
+  margin-top: 6px;
+}
+
+.cuprins-description,
+.cuprins-chapter-description {
+  color: #586884;
+  line-height: 1.65;
+}
+
+.cuprins-description {
+  max-width: 720px;
+  margin: 8px 0 0;
+}
+
+.cuprins-chapter-description {
+  margin: -4px 0 12px;
+  font-size: 0.9rem;
+}
+
 
 .profile-card {
   display: flex;
