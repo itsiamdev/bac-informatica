@@ -55,12 +55,16 @@ export default function InstallAppButton() {
   }
 
   return (
-    <div className="install-action">
-      <button className="primary-button small" onClick={handleClick} type="button">
+    <div className="grid justify-items-end gap-1.5 max-[560px]:justify-items-start">
+      <button
+        className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[linear-gradient(135deg,#2d4bf0,#3c7ef2)] px-[1.1rem] py-[0.7rem] font-bold text-white shadow-[0_16px_30px_rgba(45,75,240,0.2)] transition-transform duration-150 hover:-translate-y-px"
+        onClick={handleClick}
+        type="button"
+      >
         Instalează pe Android
       </button>
       {guidance && (
-        <p className="install-guidance" role="status">
+        <p className="m-0 max-w-[260px] text-right text-xs leading-[1.4] text-[#5a6884] max-[560px]:text-left" role="status">
           {guidance}
         </p>
       )}

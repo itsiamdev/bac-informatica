@@ -116,23 +116,23 @@ export default function LegalPage({ document }: LegalPageProps) {
 
   return (
     <MainLayout>
-      <div className="legal-page">
-        <section className="legal-hero">
-          <div className="legal-hero-copy">
-            <p className="eyebrow">Informații</p>
-            <h1>{content.title}</h1>
-            <p className="intro">{content.introduction}</p>
-            <p className="legal-updated">Ultima actualizare: 9 decembrie 2026</p>
+      <div>
+        <section className="mx-auto max-w-[860px] py-20 pb-[38px] text-center max-[560px]:py-12">
+          <div className="mx-auto max-w-[720px]">
+            <p className="m-0 text-xs font-extrabold tracking-[0.12em] text-[#2d4bf0] uppercase">Informații</p>
+            <h1 className="mx-auto my-[10px] max-w-[760px] text-[clamp(2.2rem,6vw,4rem)] leading-[1.05] tracking-[-0.045em]">{content.title}</h1>
+            <p className="mx-auto max-w-[680px] leading-[1.7] text-[#586884]">{content.introduction}</p>
+            <p className="mt-3 text-[0.78rem] font-bold tracking-[0.04em] text-[#7a879f] uppercase">Ultima actualizare: 9 decembrie 2026</p>
           </div>
         </section>
 
-        <section className="legal-content" aria-label={content.title}>
+        <section className="mx-auto mb-7 grid max-w-[860px] gap-4" aria-label={content.title}>
           {content.sections.map((section) => (
-            <article className="info-card" key={section.title}>
-              <h2>{section.title}</h2>
-              <p>{section.text}</p>
+            <article className="rounded-[20px] border border-[rgba(146,157,181,0.28)] bg-white/75 p-6 shadow-[0_16px_38px_rgba(16,32,58,0.06)]" key={section.title}>
+              <h2 className="mb-2.5 text-[1.15rem] font-bold tracking-[-0.04em]">{section.title}</h2>
+              <p className="m-0 leading-[1.7] text-[#586884]">{section.text}</p>
               {section.items && (
-                <ul className="legal-list">
+                <ul className="mt-3.5 mb-0 list-disc space-y-1.5 pl-5 leading-[1.7] text-[#586884]">
                   {section.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

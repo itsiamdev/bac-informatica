@@ -11,47 +11,48 @@ function GithubIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-grid">
-        <div className="footer-brand-section">
-          <div className="footer-brand-row">
-            <a className="footer-brand" href="/" aria-label="BAC Informatică - Acasă">
-              <img src="/favicon.svg" alt="" />
+    <footer className="mt-12 border-t border-[rgba(146,157,181,0.2)] py-12 text-[#526078] max-[560px]:mt-9 max-[560px]:pt-8">
+      <div className="grid grid-cols-[minmax(280px,2.4fr)_repeat(3,minmax(130px,1fr))] gap-[clamp(24px,4vw,64px)] pb-[38px] max-[820px]:grid-cols-2 max-[560px]:grid-cols-1 max-[560px]:gap-7 max-[560px]:pb-7">
+        <div>
+          <div className="flex items-center gap-3.5">
+            <a className="inline-flex items-center gap-[11px] text-[1.05rem] font-extrabold tracking-[-0.03em] text-[#182235] no-underline" href="/" aria-label="BAC Informatică - Acasă">
+              <img className="h-[38px] w-[38px] rounded-[9px]" src="/favicon.svg" alt="" />
               <span>BAC Informatică</span>
             </a>
           </div>
-          <p>
+          <p className="mt-3 max-w-[430px] text-[0.88rem] leading-[1.7] text-[#68758a]">
             Resurse pentru o pregătire clară și organizată la Bacalaureatul de informatică.
           </p>
         </div>
 
-        <section className="footer-section" aria-labelledby="footer-profiles-title">
-          <h2 id="footer-profiles-title">Profiluri</h2>
-          <ul>
-            <li><a href="/mate-info">Mate-Info</a></li>
-            <li><a href="/stiinte-ale-naturii">Științe ale naturii</a></li>
+        <section aria-labelledby="footer-profiles-title">
+          <h2 className="mb-3.5 mt-[3px] text-[0.95rem] font-bold tracking-[0.02em] text-[#182235]" id="footer-profiles-title">Profiluri</h2>
+          <ul className="m-0 grid list-none gap-3 p-0">
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/mate-info">Mate-Info</a></li>
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/stiinte-ale-naturii">Științe ale naturii</a></li>
           </ul>
         </section>
 
-        <section className="footer-section" aria-labelledby="footer-about-title">
-          <h2 id="footer-about-title">Despre</h2>
-          <ul>
-            <li><a href="/cuprins">Cuprins</a></li>
+        <section aria-labelledby="footer-about-title">
+          <h2 className="mb-3.5 mt-[3px] text-[0.95rem] font-bold tracking-[0.02em] text-[#182235]" id="footer-about-title">Despre</h2>
+          <ul className="m-0 grid list-none gap-3 p-0">
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/cuprins">Cuprins</a></li>
             <li>
-              <a href="/project">Proiect</a>
+              <a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/project">Proiect</a>
             </li>
-            <li><a href="/privacy">Politica de confidențialitate</a></li>
-            <li><a href="/developer">Dezvoltator</a></li>
-            <li><a href="/terms">Termeni și condiții</a></li>
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/privacy">Politica de confidențialitate</a></li>
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/developer">Dezvoltator</a></li>
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/terms">Termeni și condiții</a></li>
           </ul>
         </section>
 
-        <section className="footer-section" aria-labelledby="footer-contact-title">
-          <h2 id="footer-contact-title">Contact</h2>
-          <ul>
-            <li><a href="/contribuie">Contribuie</a></li>
+        <section aria-labelledby="footer-contact-title">
+          <h2 className="mb-3.5 mt-[3px] text-[0.95rem] font-bold tracking-[0.02em] text-[#182235]" id="footer-contact-title">Contact</h2>
+          <ul className="m-0 grid list-none gap-3 p-0">
+            <li><a className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline" href="/contribuie">Contribuie</a></li>
             <li>
               <a
+                className="text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline"
                 href="https://github.com/itsiamdev/bac-informatica-stiintele-naturii/issues"
                 target="_blank"
                 rel="noreferrer"
@@ -61,12 +62,12 @@ export default function Footer() {
             </li>
             <li>
               <a
-                className="footer-contact-link"
+                className="inline-flex items-center gap-[7px] text-[0.88rem] text-[#68758a] no-underline hover:text-[#2d4bf0] hover:underline"
                 href="https://github.com/itsiamdev/bac-informatica-stiintele-naturii/issues"
                 target="_blank"
                 rel="noreferrer"
               >
-                <GithubIcon className="footer-contact-icon" />
+                <GithubIcon className="h-4 w-4 shrink-0" />
                 Contactează echipa
               </a>
             </li>
@@ -74,7 +75,7 @@ export default function Footer() {
         </section>
       </div>
 
-      <div className="footer-bottom">
+      <div className="flex items-center justify-center gap-3.5 border-t border-[rgba(146,157,181,0.2)] pt-[18px] text-center text-xs text-[#68758a] max-[560px]:flex-col max-[560px]:gap-1.5">
         <span>© {new Date().getFullYear()} BAC Informatică. Toate drepturile rezervate.</span>
       </div>
     </footer>
