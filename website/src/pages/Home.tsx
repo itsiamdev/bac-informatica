@@ -1,5 +1,7 @@
 import { examDifferences, profiles } from "../data/lectii/profiles";
 import MainLayout from "../components/MainLayout";
+// @ts-ignore Countdown is implemented in JSX and does not export TypeScript declarations
+import Countdown from "../components/Countdown";
 
 export default function Home() {
   return (
@@ -14,6 +16,7 @@ export default function Home() {
             Materiale organizate pe capitole, exerciții, explicații și simulări pentru
             pregătirea eficientă a examenului.
           </p>
+          <Countdown/>
           <div className="mt-7 flex flex-wrap gap-3">
             <a className="inline-flex cursor-pointer items-center justify-center rounded-full bg-[linear-gradient(135deg,#2d4bf0,#3c7ef2)] px-[1.4rem] py-[0.9rem] font-bold text-white no-underline shadow-[0_16px_30px_rgba(45,75,240,0.2)] transition-transform duration-150 hover:-translate-y-px" href="/mate-info">
               Explorează Mate-Info
